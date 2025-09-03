@@ -5,7 +5,20 @@
 // const getOne = canGetCount(2);
 // getOne() === "yes", getOne() === "yes", getOne() === "no";
 
+function canGetCount(count) {
+  let counter = 0
+  
+  return function yesNo(){
+    
+    if(counter >= count) {
+      return "no"
+    }
+    
+    counter++
 
+    return "yes"
+  }
+}
 
 //2. Тема "промисы"
 /**
@@ -28,6 +41,12 @@ function baz(callback) {
   }, Math.random() * 100);
 }
 
+function promisify(fn) {
+  return new Promise((res, rej) => (fn(res)))
+}
+
+Promise.allSettled([promisify(foo),promisify(bar),promisify(baz)]).then((arr) => console.log(arr.map(result => result.value).join(' ')))
+
 // Write code to output A B C synchronously
 
 //3
@@ -38,6 +57,34 @@ function baz(callback) {
  * Если во время запроса произошла ошибка, то пробовать запросить ещё 5 раз.
  * Если в итоге информацию получить не удалось, вернуть ошибку "Заданный URL недоступен".
  */
+
+function get(str) {
+  return new Promise((res, rej) => {
+    let counter = 0;
+
+    function tryFetch() {
+      fetch(str)
+        .then(async function(resp) {
+          if(resp.ok) {
+            const data = await resp.json()
+            return res(data)
+          } else {
+            throw new Error('HTTP Error: ' + resp.status);
+          }
+        })
+        .catch(function(err) {
+          counter++;
+          if(counter > 5) {
+            rej("Заданный URL недоступен");
+          } else {
+            tryFetch();
+          }
+        });
+    }
+
+    tryFetch();
+  });
+}
 
 //4
 /*
@@ -56,3 +103,14 @@ function baz(callback) {
     </div>
 </div>
 */
+
+const rootDiv = document.getElementById("root")
+
+rootDiv.addEventListener('click', function(event) {
+  
+  if(event.target.tagName === 'DIV') {
+
+    console.log(event.target.id)
+  }
+
+})
