@@ -95,6 +95,139 @@ Each `solved-partially/` folder will contain:
 
 Note: `1 task/solved-partially/yandex1.js` will be moved to `yandex1/solved-partially/yandex1.js`
 
+## Automation Script
+
+Save this script as `reorganize_interviews.sh` and run it to automatically implement the reorganization:
+
+```bash
+#!/bin/bash
+
+# Navigate to Interviews directory
+cd "$(dirname "$0")/Interviews" || exit 1
+
+echo "Starting interview files reorganization..."
+
+# Create main folders
+echo "Creating folder structure..."
+mkdir -p "2024_предварительная_секция"
+mkdir -p "myTasks"
+mkdir -p "myYandex1"
+mkdir -p "myYandex2"
+mkdir -p "myYandex3"
+mkdir -p "yandex1"
+mkdir -p "yandex2"
+mkdir -p "yandex3"
+mkdir -p "yandex_anton"
+mkdir -p "yandex_arman"
+mkdir -p "yandex_igor"
+
+# Create subdirectories
+for folder in "2024_предварительная_секция" "myTasks" "myYandex1" "myYandex2" "myYandex3" "yandex1" "yandex2" "yandex3" "yandex_anton" "yandex_arman" "yandex_igor"; do
+  mkdir -p "${folder}/solved-partially"
+  mkdir -p "${folder}/task"
+done
+
+echo "Moving files to solved-partially folders..."
+# Move files to solved-partially
+mv "2024_предварительная_секция.js" "2024_предварительная_секция/solved-partially/" 2>/dev/null
+mv "myTasks.js" "myTasks/solved-partially/" 2>/dev/null
+mv "myYandex1.js" "myYandex1/solved-partially/" 2>/dev/null
+mv "myYandex2.js" "myYandex2/solved-partially/" 2>/dev/null
+mv "myYandex3.js" "myYandex3/solved-partially/" 2>/dev/null
+mv "yandex2.js" "yandex2/solved-partially/" 2>/dev/null
+mv "yandex3.js" "yandex3/solved-partially/" 2>/dev/null
+mv "yandex_anton.js" "yandex_anton/solved-partially/" 2>/dev/null
+mv "yandex_arman.js" "yandex_arman/solved-partially/" 2>/dev/null
+mv "yandex_igor.js" "yandex_igor/solved-partially/" 2>/dev/null
+
+# Handle existing yandex1.js
+if [ -f "1 task/solved-partially/yandex1.js" ]; then
+  mv "1 task/solved-partially/yandex1.js" "yandex1/solved-partially/"
+  rmdir "1 task/solved-partially" 2>/dev/null
+  rmdir "1 task" 2>/dev/null
+fi
+
+echo "Creating task files..."
+
+# Create task files with extracted questions
+# 2024_предварительная_секция task file
+cat > "2024_предварительная_секция/task/questions.js" << 'EOF'
+//1. Тема "замыкания"
+// Релизовать функцию, в которую при вызове передаётся счётчик. По достижению количества вызовов, она возвращает "no", до этого "yes"
+function canGetCount(n) {
+  // TODO: Implement
+}
+
+const getOne = canGetCount(2);
+getOne() === "yes", getOne() === "yes", getOne() === "no";
+
+//2. Тема "промисы"
+/**
+ * Даны три функции foo, bar и baz, которые аргументом принимают какой-то коллбэк.
+ * Надо написать код, который бы синхронно вывел в консоль логе значения, переданные в коллбэках. То есть написать код, который бы вывел в консоли A B C
+ */
+function foo(callback) {
+  setTimeout(() => {
+    callback("A");
+  }, Math.random() * 100);
+}
+function bar(callback) {
+  setTimeout(() => {
+    callback("B");
+  }, Math.random() * 100);
+}
+function baz(callback) {
+  setTimeout(() => {
+    callback("C");
+  }, Math.random() * 100);
+}
+
+// TODO: Write code to synchronously output A B C to console
+
+//3
+/**
+ * Необходимо написать функцию, которая на вход принимает урл,
+ * асинхронно ходит по этому урлу GET запросом и возвращает данные (json).
+ * Для получении данных использовать fetch.
+ * Если во время запроса произошла ошибка, то пробовать запросить ещё 5 раз.
+ * Если в итоге информацию получить не удалось, вернуть ошибку "Заданный URL недоступен".
+ */
+async function get(url) {
+  // TODO: Implement
+}
+
+//4
+/*
+   Напишите код, который при клике на любой div
+   внутри root будет выводить в консоль его id.
+   Можно использовать jQuery
+   */
+/*
+<div id="root" style="background: red;">
+    root
+    <span id="id1" style="background: lightblue;">id1</span>
+    <div id="id2" style="background: green;">
+        id2
+        <div id="id3" style="background: yellow;">id3</div>
+    </div>
+</div>
+*/
+
+// TODO: Write code for click handler
+EOF
+
+echo "Reorganization completed successfully!"
+echo "Check the new folder structure in the Interviews directory."
+```
+
+## Quick Start
+
+1. Save the above script as `reorganize_interviews.sh` in your project root
+2. Make it executable: `chmod +x reorganize_interviews.sh`
+3. Run it: `./reorganize_interviews.sh`
+
+The script will automatically create all folders and move files as designed.
+
 ## Implementation Strategy
 
 ### Phase 1: Folder Creation
