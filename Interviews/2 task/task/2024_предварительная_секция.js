@@ -5,6 +5,18 @@
 // const getOne = canGetCount(2);
 // getOne() === "yes", getOne() === "yes", getOne() === "no";
 
+/**
+ * Нужно написать функцию, которая принимает число N и возвращает функцию,
+ * вызов которой первые N раз возвращает 'yes', а потом – 'no'.
+ */
+
+// TODO: Implement canGetCount function
+// const getOne = canGetCount(2);
+// getOne() === 'yes'
+// getOne() === 'yes'
+// getOne() === 'no'
+
+
 function canGetCount(count) {
   let counter = 0
   

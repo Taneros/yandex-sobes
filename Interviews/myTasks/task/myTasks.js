@@ -66,25 +66,6 @@ const path = 'a.b.c';
 // TODO: Implement function that returns the value at the given path
 // Expected result: 'privet'
 
-// function getByPath(str, obj) {
-//   if(str.length === 0) {
-//     return
-//   }
-
-//   const strArr = str.split('.')
-
-//   strArr.forEach((key, index) => {
-//     const innerObjOrValue = obj[key]
-
-//     if(typeof innerObjOrValue === 'object' && typeof innerObjOrValue !== null) {
-//       getByPath(strArr.slice(index + 1).join('.'), innerObjOrValue)
-//     } else {
-//       return innerObjOrValue
-//     }
-//   });
-  
-// }
-
 function getByPath(str, obj) {
   const strArr = str.split('.')
 

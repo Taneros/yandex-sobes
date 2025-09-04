@@ -8,7 +8,8 @@ that will have
 
 - your guiding questions before the task
 - Theory
--  Questions to Consider
+  -- related Concepts
+  -- questions to Consider
 - Think About Edge Cases
 - nudges you did with code snippets
 
