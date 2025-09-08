@@ -172,6 +172,57 @@ const getTwoMax = (arr) =>
   );
 ```
 
+### Pre-ES6 Solutions
+
+**Traditional Function (Optimized):**
+```javascript
+function getTwoMax(arr) {
+  var max1 = -Infinity;
+  var max2 = -Infinity;
+  
+  for (var i = 0; i < arr.length; i++) {
+    var num = arr[i];
+    if (num > max1) {
+      max2 = max1;
+      max1 = num;
+    } else if (num > max2) {
+      max2 = num;
+    }
+  }
+  
+  return [max1, max2];
+}
+```
+
+**Array.prototype Methods (Compatible):**
+```javascript
+function getTwoMax(arr) {
+  var sorted = arr.slice().sort(function(a, b) { return b - a; });
+  return [sorted[0], sorted[1]];
+}
+```
+
+**Manual Iteration (Most Compatible):**
+```javascript
+function getTwoMax(arr) {
+  if (arr.length < 2) return [arr[0] || -Infinity, -Infinity];
+  
+  var max1 = Math.max(arr[0], arr[1]);
+  var max2 = Math.min(arr[0], arr[1]);
+  
+  for (var i = 2; i < arr.length; i++) {
+    if (arr[i] > max1) {
+      max2 = max1;
+      max1 = arr[i];
+    } else if (arr[i] > max2) {
+      max2 = arr[i];
+    }
+  }
+  
+  return [max1, max2];
+}
+```
+
 ---
 
 ## 🔹 **Task 2: Object Path Navigation**
