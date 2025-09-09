@@ -36,14 +36,19 @@ https://leetcode.com/problems/group-anagrams/
 Задачи по возрастающей сложности:
 
 "Reverse Linked List" - Фундаментальная алгоритмическая задача на работу с указателями.
+[text](https://leetcode.com/problems/reverse-linked-list/description/)
 
 "Linked List Cycle" - Классическое применение техники двух указателей (Fast and Slow Pointers).
+[text](https://leetcode.com/problems/linked-list-cycle/description/)
 
 "Merge Two Sorted Lists" ( Примечание: этой задачи нет в вашем списке, но это база для следующей! ) - Основа для понимания мержа списков.
+[text](https://leetcode.com/problems/merge-two-sorted-lists/description/)
 
 "Merge k Sorted Lists" - Усложнение предыдущей задачи, требует использования кучи (Heap).
+[text](https://leetcode.com/problems/merge-k-sorted-lists/description/)
 
 "Add Two Numbers" - Задача на аккуратную реализацию и работу с памятью.
+[text](https://leetcode.com/problems/add-two-numbers/description/)
 
 ⚖️ 4. Queue / Stack (Очереди и Стеки)
 Теория к изучению: Принципы LIFO (стек) и FIFO (очередь). Их применение в алгоритмах.
