@@ -27,6 +27,39 @@ The number of nodes in the list is the range [0, 5000].
 
 Follow up: A linked list can be reversed either iteratively or recursively. Could you implement both?
 
+
+
+i: head
+
+
+e: [] => []
+
+condition:
+
+implementation:
+
+  // two pointer
+
+  prev = null
+
+  curr = head
+
+  next = null
+
+  while curr is not null
+
+    next = curr.next
+
+    curr.next = prev
+
+    prev = curr
+
+
+return prev
+
+o: reversed 
+
+
  */
 
 /**
@@ -41,5 +74,23 @@ Follow up: A linked list can be reversed either iteratively or recursively. Coul
  * @return {ListNode}
  */
 var reverseList = function(head) {
-    
+    let prev = null
+    let next = null
+    let curr = head
+
+
+    while(curr !== null) {
+      next = curr.next
+
+      curr.next = prev
+
+      prev = curr
+
+      curr = next
+
+    }
+
+    return prev
+
+
 };
