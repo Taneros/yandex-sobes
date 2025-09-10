@@ -6,16 +6,19 @@ There is a cycle in a linked list if there is some node in the list that can be 
 Return true if there is a cycle in the linked list. Otherwise, return false.
 
 Example 1:
+image
 Input: head = [3,2,0,-4], pos = 1
 Output: true
 Explanation: There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed).
 
 Example 2:
+image
 Input: head = [1,2], pos = 0
 Output: true
 Explanation: There is a cycle in the linked list, where the tail connects to the 0th node.
 
 Example 3:
+image
 Input: head = [1], pos = -1
 Output: false
 Explanation: There is no cycle in the linked list.
@@ -26,6 +29,24 @@ Constraints:
 - pos is -1 or a valid index in the linked-list.
 
 Follow up: Can you solve it using O(1) (i.e. constant) memory?
+
+
+sol:
+
+
+i: head
+
+condition: loop => false
+
+  slow === fast => true  else => false
+
+
+  while fase != null 
+
+
+o: boolean
+
+
 */
 
 /**
@@ -40,6 +61,28 @@ Follow up: Can you solve it using O(1) (i.e. constant) memory?
  * @param {ListNode} head
  * @return {boolean}
  */
-var hasCycle = function(head) {
-    // Implementation will go here
+var hasCycle = function (head) {
+  if (!head || !head.next) {
+    return false;
+  }
+
+  let slow = head;
+  let fast = head;
+
+
+  while (fast !== null && fast.next !== null) {
+
+    slow = slow.next
+
+    fast = fast.next.next
+
+    if (slow === fast.next) {
+      return true
+    }
+
+
+
+  }
+
+  return false
 };
