@@ -113,7 +113,7 @@ var mergeKLists = function (lists) {
 ```
 
 **Second Solution (Sequential Merging):**
-```javascript
+``javascript
 var mergeKLists2 = function (lists) {
   if (lists.length === 0 || lists == null) {
     return null
@@ -503,6 +503,11 @@ function mergeKLists(lists) {
 
 ### Complexity Analysis
 
+**Variable Definitions:**
+- **n**: Total number of nodes across all k lists
+- **k**: Number of linked lists to merge
+- **m**: Average number of nodes per list (n/k)
+
 **Time Complexity Comparison:**
 
 | Approach | Best Case | Average Case | Worst Case | Notes |
@@ -512,6 +517,79 @@ function mergeKLists(lists) {
 | **Min-Heap** | O(k) | O(n log k) | O(n log k) | Heap operations dominate |
 | **Brute Force Collect & Sort** | O(n log n) | O(n log n) | O(n log n) | Ignores sorted property |
 
+**Detailed Time Complexity Analysis:**
+
+**Divide and Conquer Approach:**
+The divide and conquer approach works by merging lists in pairs, then merging the results in pairs, and so on until only one list remains.
+
+1. **Interval Doubling Process:**
+   - Interval starts at 1 and doubles each iteration: 1, 2, 4, 8, ..., until interval ≥ k
+   - Number of iterations: log₂(k)
+
+2. **Work Per Iteration:**
+   - In each iteration, we process all lists once
+   - Total work per iteration: O(n) (processing all n nodes)
+   - We perform log₂(k) iterations
+
+3. **Total Time Complexity:**
+   - O(n) work per iteration × O(log k) iterations = O(n log k)
+
+**Sequential Merging Approach:**
+The sequential approach repeatedly merges the first two lists and puts the result back at the end of the list array.
+
+Let's break down the sequential merging approach step by step:
+
+**Algorithm Structure:**
+```javascript
+while (lists.length > 1) {
+    const list1 = lists.shift()    // O(lists.length) 
+    const list2 = lists.shift()    // O(lists.length)
+    const merged = mergeTwoList(list1, list2)  // O(len1 + len2)
+    lists.push(merged)             // O(1)
+}
+```
+
+**Detailed Analysis:**
+Let's say we have k lists with approximately n/k nodes each on average (total n nodes across all lists).
+
+**Iteration 1:**
+- lists.length = k
+- shift() operations: O(k) each → O(k) + O(k-1) = O(k)
+- mergeTwoList: O(n/k + n/k) = O(n/k)
+- Total for iteration 1: O(k) + O(n/k)
+
+**Iteration 2:**
+- lists.length = k-1
+- shift() operations: O(k-1) each → O(k-1) + O(k-2) = O(k)
+- mergeTwoList: O(n/k + 2*n/k) = O(n/k) 
+- Total for iteration 2: O(k) + O(n/k)
+
+**Iteration 3:**
+- lists.length = k-2
+- shift() operations: O(k-2) each → O(k-2) + O(k-3) = O(k)
+- mergeTwoList: O(2*n/k + n/k) = O(n/k)
+- Total for iteration 3: O(k) + O(n/k)
+
+...
+
+**Iteration (k-1):**
+- lists.length = 2
+- shift() operations: O(2) each → O(2) + O(1) = O(1)
+- mergeTwoList: O((k-1)*n/k + n/k) = O(n)
+- Total for iteration (k-1): O(1) + O(n)
+
+**Total Time Complexity:**
+Summing up all iterations:
+- Shift operations: O(k) + O(k) + ... + O(1) = O(k²)
+- Merge operations: O(n/k) + O(n/k) + ... + O(n) = O(n) + O(n) + ... = O(n*k)
+
+The dominant term is O(n*k), where:
+- n = total number of nodes across all lists
+- k = number of lists
+
+**Why O(n*k)?**
+In the worst case, every node gets compared with nodes from other lists approximately k times during the sequential merging process. For example, a node that ends up near the end of the final merged list might have been involved in k-1 merge operations.
+
 **Space Complexity Analysis:**
 
 | Approach | Space Usage | Explanation |
@@ -520,6 +598,27 @@ function mergeKLists(lists) {
 | **Sequential Merging** | O(1) | Only temporary variables |
 | **Min-Heap** | O(k) | Heap stores up to k nodes |
 | **Recursion (if used)** | O(log k) | Call stack depth |
+
+**Space Complexity Details:**
+
+**Divide and Conquer:**
+- The divide and conquer approach uses only a constant amount of extra space
+- It modifies the input lists array in-place to store intermediate results
+- No additional data structures that grow with input size are needed
+- Space complexity: O(1)
+
+**Sequential Merging:**
+- The sequential merging approach also uses only a constant amount of extra space
+- A few pointers for the current lists being merged
+- No additional data structures that grow with input size
+- In-place modifications of the lists array
+- Space complexity: O(1)
+
+**Min-Heap:**
+- The min-heap approach requires O(k) extra space
+- The heap stores up to k nodes (one from each list)
+- As nodes are removed and new ones are added, the heap size remains bounded by k
+- Space complexity: O(k)
 
 **Practical Performance Characteristics:**
 - **Divide and Conquer**: Best overall for most cases, especially large k
@@ -599,7 +698,7 @@ function mergeBranchChanges(branchChanges) {
 **Implementation Traps:**
 
 1. **Missing Helper Function:**
-```javascript
+```
 // WRONG: Referencing undefined function
 const merged = mergeTwoList(lists[i], lists[i + interval]);
 
@@ -608,7 +707,7 @@ const merged = mergeTwoLists(lists[i], lists[i + interval]);
 ```
 
 2. **Edge Case Omission:**
-```javascript
+```
 // WRONG: Doesn't handle null lists within array
 if (lists.length === 0) return null;
 
@@ -617,7 +716,7 @@ if (!lists || lists.length === 0) return null;
 ```
 
 3. **Performance Blind Spot:**
-```javascript
+```
 // SUBOPTIMAL: Using shift() in loops creates O(n²) behavior
 while (lists.length > 1) {
   const list1 = lists.shift();  // O(n) operation

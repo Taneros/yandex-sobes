@@ -280,16 +280,120 @@ function hasCycle(head) {
 
 ### Complexity Analysis
 
+**Variable Definitions:**
+- **n**: Total number of nodes in the linked list
+- **k**: Position where the cycle begins (if a cycle exists)
+- **c**: Length of the cycle (if a cycle exists)
+
 **Time Complexity Comparison:**
 
 | Approach | Best Case | Average Case | Worst Case | Notes |
 |----------|-----------|--------------|------------|-------|
 | **Hash Table** | O(1) | O(k) | O(n) | k = cycle start position |
-| **Two-Pointer** | O(1) | O(k) | O(n) | k = cycle start position |
-| **Space Complexity** | O(n) | O(n) | O(n) | Hash table approach |
-| **Space Complexity** | O(1) | O(1) | O(1) | Two-pointer approach |
+| **Two-Pointer (Floyd's)** | O(1) | O(k) | O(n) | k = cycle start position |
 
-**Performance Characteristics:**
+**Detailed Time Complexity Analysis:**
+
+**Hash Table Approach:**
+The hash table approach works by storing visited nodes in a Set and checking if we've seen a node before.
+
+1. **Algorithm Structure:**
+```javascript
+function hasCycle(head) {
+  const visited = new Set();
+  let current = head;
+  
+  while (current !== null) {
+    if (visited.has(current)) {
+      return true;  // Cycle detected
+    }
+    visited.add(current);
+    current = current.next;
+  }
+  
+  return false;  // No cycle
+}
+```
+
+2. **Best Case - O(1):**
+   - Cycle exists at the very beginning (self-loop on head)
+   - First iteration detects the cycle
+   - Time complexity: O(1)
+
+3. **Average Case - O(k):**
+   - Cycle exists and begins at position k from the head
+   - We traverse k nodes before detecting the cycle
+   - Time complexity: O(k)
+
+4. **Worst Case - O(n):**
+   - No cycle exists
+   - We must traverse all n nodes to confirm
+   - Time complexity: O(n)
+
+**Two-Pointer Approach (Floyd's Cycle Detection):**
+The two-pointer approach uses a slow pointer (moves one step) and a fast pointer (moves two steps).
+
+1. **Algorithm Structure:**
+```javascript
+function hasCycle(head) {
+  if (head === null || head.next === null) return false;
+  
+  let slow = head;
+  let fast = head;
+  
+  while (fast !== null && fast.next !== null) {
+    slow = slow.next;      // Move one step
+    fast = fast.next.next; // Move two steps
+    
+    if (slow === fast) {
+      return true;  // Cycle detected
+    }
+  }
+  
+  return false;  // No cycle
+}
+```
+
+2. **Mathematical Foundation:**
+   - When a cycle exists, the fast pointer will eventually "lap" the slow pointer
+   - This happens because the fast pointer moves twice as fast as the slow pointer
+   - The relative speed difference ensures they meet within the cycle
+
+3. **Best Case - O(1):**
+   - Self-loop on head node
+   - First iteration of loop detects the cycle
+   - Time complexity: O(1)
+
+4. **Average Case - O(k):**
+   - Cycle begins at position k from head
+   - Mathematical analysis shows the pointers will meet in at most O(k) steps
+   - Time complexity: O(k)
+
+5. **Worst Case - O(n):**
+   - No cycle exists
+   - Fast pointer reaches end of list after n/2 iterations
+   - Time complexity: O(n)
+
+**Space Complexity Analysis:**
+
+| Approach | Space Usage | Explanation |
+|----------|-------------|-------------|
+| **Hash Table** | O(n) | Set stores up to n nodes |
+| **Two-Pointer** | O(1) | Only two pointer variables |
+
+**Space Complexity Details:**
+
+**Hash Table Approach:**
+- Uses a Set to store references to visited nodes
+- In the worst case (no cycle), all n nodes are stored in the Set
+- Space complexity: O(n)
+
+**Two-Pointer Approach:**
+- Uses only two pointer variables (slow and fast)
+- No additional data structures that grow with input size
+- Space complexity: O(1)
+
+**Practical Performance Characteristics:**
 - **Hash Table**: Better for early cycle detection, uses more memory
 - **Two-Pointer**: Constant space, satisfies follow-up requirement
 - **Cache Efficiency**: Both approaches have good cache locality
