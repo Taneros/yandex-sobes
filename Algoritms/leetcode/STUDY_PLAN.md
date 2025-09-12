@@ -56,6 +56,7 @@ https://leetcode.com/problems/group-anagrams/
 Задачи:
 
 "Valid Parentheses" - Идеальная задача для отработки стека.
+[text](https://leetcode.com/problems/valid-parentheses/description/)
 
 🔎 5. Binary Search (Бинарный поиск)
 Теория к изучению: Принцип "разделяй и властвуй". Условия применимости: массив должен быть отсортирован. Важность корректного определения границ.
