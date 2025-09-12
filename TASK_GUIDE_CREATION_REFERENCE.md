@@ -196,6 +196,97 @@ Brief description of the task series, covering [key concepts]. This series demon
    - Related technologies/patterns
    - Professional development areas
 
+## Task Initialization Process
+
+### Standardized Folder Structure Creation
+
+When initializing a new algorithmic problem task, follow this standardized folder structure:
+
+```
+Algoritms/leetcode/[category]/[problem-name]/
+├── START_TASK.md              # Initial guiding questions and theory
+├── TASK_GUIDE.md              # Comprehensive guide (created at the end)
+├── task/                      # Template files for user to solve
+│   └── task.js                # Problem template with utility classes
+└── solved/                    # Reference implementations and tests
+    └── task.js                # Complete solution with test cases
+```
+
+### File Initialization Guidelines
+
+#### START_TASK.md Creation
+- Include initial guiding questions that promote critical thinking
+- Provide theoretical background without revealing solutions
+- Structure questions to guide discovery of core concepts
+- Keep language encouraging and exploratory
+
+#### Task Template (task/task.js)
+- Include problem statement as comments at the top
+- Provide necessary utility class definitions (e.g., ListNode for linked list problems)
+- Leave the main function implementation empty for user to complete
+- Include basic test cases that can be run to verify solutions
+- Add ListNode constructor when needed for test execution
+
+#### Solved Template (solved/task.js)
+- Include complete working solution
+- Add comprehensive test cases covering normal and edge scenarios
+- Include ListNode constructor when needed for test execution
+- Provide clear comments explaining key parts of the solution
+
+#### TASK_GUIDE.md Creation (Final Step)
+- Only create this file after the user has completed their solution
+- Include detailed analysis of the problem and solution approaches
+- Document the user's solution evolution process
+- Provide multiple implementation approaches (ES6, pre-ES6, etc.)
+- Include complexity analysis with detailed explanations
+- Add real-world applications and interview discussion points
+
+### Utility Class Inclusion
+
+For problems requiring specific data structures, always include the necessary utility classes:
+
+**Linked List Problems:**
+```javascript
+/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+```
+
+**Tree Problems:**
+```javascript
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+```
+
+### Test Case Development Standards
+
+#### Normal Test Scenarios
+- Basic functionality verification
+- Common use cases from problem examples
+- Performance considerations with medium-sized inputs
+
+#### Critical Test Scenarios
+- Edge cases (empty inputs, single elements, maximum values)
+- Boundary conditions (minimum/maximum constraints)
+- Special cases (zeros, duplicates, negative numbers)
+- Performance stress tests with large inputs
+
+#### Test Case Implementation
+- Use console.log for test execution visibility
+- Include clear pass/fail assertions with descriptive messages
+- Structure tests to run sequentially for progressive validation
+- Provide visual confirmation of test results
+
 ## Quality Enhancement Strategies
 
 ### Based on Successful Guides Analysis
