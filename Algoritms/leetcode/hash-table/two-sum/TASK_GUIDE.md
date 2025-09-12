@@ -83,7 +83,7 @@ twoSum([1,2,3,4,5], 9)         // → [3,4] (4 + 5 = 9)
 The user demonstrated excellent algorithmic thinking and understanding of the complement search pattern:
 
 **User's Algorithm Planning:**
-```javascript
+```
 // User's conceptual breakdown:
 // i: fn(numArray, target)
 // condition: num + num = target?
@@ -96,7 +96,7 @@ The user demonstrated excellent algorithmic thinking and understanding of the co
 ```
 
 **User's Final Implementation:**
-```javascript
+```
 var twoSum = function(nums, target) {
   const numsMap = new Map()
 
@@ -361,6 +361,10 @@ function twoSum(nums, target) {
 
 ### Complexity Analysis
 
+**Variable Definitions:**
+- **n**: Number of elements in the input array
+- **k**: Number of unique elements in the input array (for hash table approaches)
+
 **Time Complexity Comparison:**
 
 | Approach | Best Case | Average Case | Worst Case | Notes |
@@ -369,6 +373,108 @@ function twoSum(nums, target) {
 | **Two-Pointer** | O(n log n) | O(n log n) | O(n log n) | Dominated by sorting step |
 | **Brute Force** | O(1) | O(n²) | O(n²) | First two elements match |
 | **Array Hash** | O(1) | O(n) | O(n) | Only for limited integer ranges |
+
+**Detailed Time Complexity Analysis:**
+
+**Hash Table Approach (User's Solution):**
+The hash table approach works by storing previously seen values and their indices in a Map, allowing for O(1) lookup of complements.
+
+1. **Algorithm Structure:**
+```javascript
+var twoSum = function(nums, target) {
+  const numsMap = new Map()
+
+  for (let index = 0; index < nums.length; index++)  {
+    // complement
+    const complement = target - nums[index]
+
+    // if comp exist 
+    if(numsMap.has(complement)) {
+      return [numsMap.get(complement), index]
+    }
+    
+    // else add
+    numsMap.set(nums[index], index)
+  }
+
+  return []
+};
+```
+
+2. **Time Complexity Breakdown:**
+   - Initialize Map: O(1)
+   - Iterate through array: O(n)
+   - For each element:
+     - Calculate complement: O(1)
+     - Check if complement exists in Map: O(1) average case
+     - If found, return indices: O(1)
+     - If not found, add current element to Map: O(1) average case
+   
+   - Total: O(1) + O(n) * [O(1) + O(1) + O(1) + O(1)] = O(n)
+
+**Two-Pointer Approach:**
+The two-pointer approach works by first sorting the array (with indices) and then using two pointers to find the target sum.
+
+1. **Algorithm Structure:**
+```javascript
+function twoSum(nums, target) {
+  // Create array of [value, originalIndex] pairs
+  const indexedNums = nums.map((num, index) => [num, index]);
+  
+  // Sort by value
+  indexedNums.sort((a, b) => a[0] - b[0]);
+  
+  let left = 0;
+  let right = indexedNums.length - 1;
+  
+  while (left < right) {
+    const sum = indexedNums[left][0] + indexedNums[right][0];
+    
+    if (sum === target) {
+      // Return original indices in sorted order
+      const indices = [indexedNums[left][1], indexedNums[right][1]];
+      return indices.sort((a, b) => a - b);
+    } else if (sum < target) {
+      left++;
+    } else {
+      right--;
+    }
+  }
+  
+  return [];
+}
+```
+
+2. **Time Complexity Breakdown:**
+   - Create indexed pairs array: O(n)
+   - Sort array: O(n log n)
+   - Two-pointer search: O(n)
+   
+   - Total: O(n) + O(n log n) + O(n) = O(n log n)
+
+**Brute Force Approach:**
+The brute force approach works by checking every possible pair of elements.
+
+1. **Algorithm Structure:**
+```javascript
+function twoSum(nums, target) {
+  for (var i = 0; i < nums.length; i++) {
+    for (var j = i + 1; j < nums.length; j++) {
+      if (nums[i] + nums[j] === target) {
+        return [i, j];
+      }
+    }
+  }
+  return [];
+}
+```
+
+2. **Time Complexity Breakdown:**
+   - Outer loop: O(n)
+   - Inner loop: O(n) for each outer loop iteration
+   - Sum check: O(1)
+   
+   - Total: O(n) * O(n) = O(n²)
 
 **Space Complexity Analysis:**
 
@@ -379,11 +485,28 @@ function twoSum(nums, target) {
 | **Brute Force** | O(1) | Only uses loop variables |
 | **Array Hash** | O(k) | Where k = maxValue - minValue |
 
+**Space Complexity Details:**
+
+**Hash Table Approach:**
+- Map stores value-index pairs for elements we've seen: O(n) in worst case
+- When no solution is found, map contains all n elements
+- Space complexity: O(n)
+
+**Two-Pointer Approach:**
+- Creates array of [value, index] pairs: O(n)
+- Sorting typically requires O(log n) space for most algorithms
+- Space complexity: O(n)
+
+**Brute Force Approach:**
+- Only uses loop variables i and j: O(1)
+- No additional data structures
+- Space complexity: O(1)
+
 **Practical Performance Characteristics:**
-- **Hash Table**: Excellent for general case, handles all value ranges
-- **Two-Pointer**: Better space complexity but requires sorting overhead
-- **Array Hash**: Fastest for small integer ranges, impractical for large ranges
-- **Brute Force**: Simple implementation but scales poorly
+- **Hash Table**: Excellent for general case, handles all value ranges, optimal time complexity
+- **Two-Pointer**: Better space complexity but requires sorting overhead, good for sorted inputs
+- **Array Hash**: Fastest for small integer ranges, impractical for large ranges or floating-point numbers
+- **Brute Force**: Simple implementation but scales poorly, only suitable for very small inputs
 
 ### Real-World Applications
 

@@ -90,7 +90,7 @@ The user progressed through a sophisticated understanding of the one-Map approac
 4. **Optimization Insight**: Deleting zero-count entries for memory efficiency
 
 **User's Final Implementation:**
-```javascript
+```
 function isAnagram(s, t) {
   if(s.length !== t.length) {
     return false
@@ -183,7 +183,7 @@ function isAnagram(s, t) {
 **ES6 Solutions:**
 
 1. **Optimized One-Map (User's Approach Enhanced):**
-```javascript
+```
 function isAnagram(s, t) {
   if (s.length !== t.length) return false;
   
@@ -291,7 +291,7 @@ function isAnagram(s, t) {
 ```
 
 2. **Array-Based O(1) Space (Lowercase Only):**
-```javascript
+```
 function isAnagram(s, t) {
   if (s.length !== t.length) return false;
   
@@ -314,7 +314,7 @@ function isAnagram(s, t) {
 ```
 
 3. **Most Concise Pre-ES6:**
-```javascript
+```
 function isAnagram(s, t) {
   if (s.length !== t.length) return false;
   var map = {}, i, ch;
@@ -347,14 +347,179 @@ function isAnagram(s, t) {
 
 ### Complexity Analysis
 
+**Variable Definitions:**
+- **n**: Total number of characters in both input strings combined
+- **k**: Number of unique characters in the input strings
+- **m**: Length of the first string (s)
+- **p**: Length of the second string (t)
+
 **Time Complexity Comparison:**
 
 | Approach | Best Case | Average Case | Worst Case | Notes |
 |----------|-----------|--------------|------------|-------|
-| One-Map | O(1) | O(n) | O(n) | Early exit on length/char mismatch |
-| Two-Map | O(n) | O(n) | O(n) | Always processes both strings |
-| Sorting | O(n log n) | O(n log n) | O(n log n) | Dominated by sort operation |
-| Array-Based | O(n) | O(n) | O(n) | Constant factor improvement |
+| **One-Map** | O(1) | O(n) | O(n) | Early exit on length/char mismatch |
+| **Two-Map** | O(n) | O(n) | O(n) | Always processes both strings |
+| **Sorting** | O(n log n) | O(n log n) | O(n log n) | Dominated by sort operation |
+| **Array-Based** | O(n) | O(n) | O(n) | Constant factor improvement |
+
+**Detailed Time Complexity Analysis:**
+
+**One-Map Approach (User's Solution):**
+The one-map approach works by first building a frequency map of characters in the second string, then decrementing counts as we process the first string.
+
+1. **Algorithm Structure:**
+```javascript
+function isAnagram(s, t) {
+  if(s.length !== t.length) {
+    return false
+  }
+
+  const tMap = new Map()
+
+  for (let ch of t.toLowerCase()) {
+    let tMapVal = tMap.get(ch)
+    if(tMapVal) {
+      tMap.set(ch, ++tMapVal)
+      continue
+    }
+    tMap.set(ch, 1)
+  }
+  
+  for (let ch of s.toLowerCase()) {
+    let tMapVal = tMap.get(ch)
+    
+    if(tMapVal === undefined) {
+      return false
+    }
+
+    if(--tMapVal > 0) {
+      tMap.set(ch, tMapVal)
+    } else {
+      tMap.delete(ch)
+    }
+  }
+
+  return tMap.size === 0
+}
+```
+
+2. **Time Complexity Breakdown:**
+   - Length check: O(1)
+   - First loop (build frequency map):
+     - Iterate through string t: O(p)
+     - For each character:
+       - Map get operation: O(1) average case
+       - Map set operation: O(1) average case
+   - Second loop (check and decrement):
+     - Iterate through string s: O(m)
+     - For each character:
+       - Map get operation: O(1) average case
+       - Map set/delete operations: O(1) average case
+   - Final size check: O(1)
+   
+   - Total: O(1) + O(p) * O(1) + O(m) * O(1) + O(1) = O(m + p) = O(n)
+
+**Two-Map Approach:**
+The two-map approach works by building frequency maps for both strings and then comparing them.
+
+1. **Algorithm Structure:**
+```
+function isAnagram(s, t) {
+  if (s.length !== t.length) return false;
+  
+  const countS = new Map();
+  const countT = new Map();
+  
+  for (let i = 0; i < s.length; i++) {
+    const charS = s[i].toLowerCase();
+    const charT = t[i].toLowerCase();
+    
+    countS.set(charS, (countS.get(charS) || 0) + 1);
+    countT.set(charT, (countT.get(charT) || 0) + 1);
+  }
+  
+  if (countS.size !== countT.size) return false;
+  
+  for (const [char, count] of countS) {
+    if (countT.get(char) !== count) return false;
+  }
+  
+  return true;
+}
+```
+
+2. **Time Complexity Breakdown:**
+   - Length check: O(1)
+   - Single loop (build both frequency maps):
+     - Iterate through strings: O(m) = O(p) (since lengths are equal)
+     - For each character:
+       - Map operations: O(1) average case
+   - Size comparison: O(1)
+   - Comparison loop:
+     - Iterate through countS: O(k)
+     - Map get operations: O(1) average case
+   
+   - Total: O(1) + O(m) * O(1) + O(1) + O(k) * O(1) = O(m + k) = O(n) in worst case
+
+**Sorting Approach:**
+The sorting approach works by sorting both strings and comparing the results.
+
+1. **Algorithm Structure:**
+```
+const isAnagram = (s, t) => {
+  if (s.length !== t.length) return false;
+  return s.toLowerCase().split('').sort().join('') === 
+         t.toLowerCase().split('').sort().join('');
+};
+```
+
+2. **Time Complexity Breakdown:**
+   - Length check: O(1)
+   - For each string:
+     - toLowerCase: O(m) or O(p)
+     - split: O(m) or O(p)
+     - sort: O(m log m) or O(p log p)
+     - join: O(m) or O(p)
+   - String comparison: O(m) = O(p)
+   
+   - Total: O(1) + O(m log m) + O(p log p) + O(m) + O(p) = O(n log n)
+
+**Array-Based Approach:**
+The array-based approach works by using a fixed-size array to count character frequencies (for lowercase English letters only).
+
+1. **Algorithm Structure:**
+```
+function isAnagram(s, t) {
+  if (s.length !== t.length) return false;
+  
+  var counts = new Array(26);
+  for (var i = 0; i < 26; i++) counts[i] = 0;
+  
+  for (var j = 0; j < s.length; j++) {
+    var sCode = s.charCodeAt(j) - 97; // 'a' = 97
+    var tCode = t.charCodeAt(j) - 97;
+    counts[sCode]++;
+    counts[tCode]--;
+  }
+  
+  for (var k = 0; k < 26; k++) {
+    if (counts[k] !== 0) return false;
+  }
+  
+  return true;
+}
+```
+
+2. **Time Complexity Breakdown:**
+   - Length check: O(1)
+   - Initialize counts array: O(26) = O(1)
+   - Single loop:
+     - Iterate through strings: O(m) = O(p)
+     - charCodeAt operations: O(1)
+     - Array access operations: O(1)
+   - Final check loop: O(26) = O(1)
+   
+   - Total: O(1) + O(1) + O(m) * O(1) + O(1) = O(m) = O(n)
 
 **Space Complexity Analysis:**
 
@@ -365,10 +530,32 @@ function isAnagram(s, t) {
 | **Sorting** | O(n) | String splitting creates character arrays |
 | **Array-Based** | O(1) | Fixed 26-element array regardless of input |
 
-**Practical Space Examples:**
-- Input `"aaaa"`: One-Map uses 1 entry, Array uses 26 slots
-- Input `"abcd"`: One-Map uses 4 entries, Array uses 26 slots  
-- Input `"abcdefghijklmnopqrstuvwxyz"`: Both use equivalent space
+**Space Complexity Details:**
+
+**One-Map Approach:**
+- Map stores character frequencies for one string: O(k) where k is unique characters
+- For English lowercase letters: 1 ≤ k ≤ 26
+- Space complexity: O(k)
+
+**Two-Map Approach:**
+- Two maps storing character frequencies: O(k) where k is unique characters
+- In worst case with two maps: O(2k) = O(k)
+- Space complexity: O(k)
+
+**Sorting Approach:**
+- split() creates character arrays: O(m) and O(p)
+- sort() may require additional space depending on implementation
+- Space complexity: O(n)
+
+**Array-Based Approach:**
+- Fixed-size array of 26 elements: O(26) = O(1)
+- Space complexity: O(1)
+
+**Practical Performance Characteristics:**
+- **One-Map**: Good balance of time and space efficiency, early exit optimization
+- **Two-Map**: Slightly more memory but cleaner logic, always processes both strings
+- **Sorting**: Simple to understand but slower due to O(n log n) sorting
+- **Array-Based**: Most memory efficient for English letters, but limited to specific character sets
 
 ### Real-World Applications
 

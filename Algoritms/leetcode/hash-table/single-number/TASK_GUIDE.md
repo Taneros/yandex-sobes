@@ -104,9 +104,135 @@ var singleNumber = function(nums) {
 - **No Edge Cases**: Works for all valid inputs
 
 ## Complexity Analysis
-- **Time Complexity**: O(n) - Single iteration through the array
-- **Space Complexity**: O(1) - Only using a single variable for storage
-- **Performance Characteristics**: Extremely efficient, no additional data structures
+
+**Variable Definitions:**
+- **n**: Number of elements in the input array
+
+**Time Complexity Comparison:**
+
+| Approach | Best Case | Average Case | Worst Case | Notes |
+|----------|-----------|--------------|------------|-------|
+| **XOR** | O(n) | O(n) | O(n) | Optimal linear time |
+| **Hash Table** | O(n) | O(n) | O(n) | Requires two passes |
+| **Mathematical** | O(n) | O(n) | O(n) | Requires two passes |
+
+**Detailed Time Complexity Analysis:**
+
+**XOR Approach (User's Solution):**
+The XOR approach works by leveraging the mathematical properties of XOR operations to find the unique number.
+
+1. **Algorithm Structure:**
+```javascript
+var singleNumber = function(nums) {
+    let result = 0;
+    
+    for(let num of nums) {
+        result = result ^ num;
+    }
+    
+    return result;
+};
+```
+
+2. **Time Complexity Breakdown:**
+   - Initialize result variable: O(1)
+   - Iterate through all n elements: O(n)
+   - XOR operation for each element: O(1)
+   - Return result: O(1)
+   
+   - Total: O(1) + O(n) * O(1) + O(1) = O(n)
+
+**Hash Table Approach:**
+The hash table approach works by counting the occurrences of each number and then finding the one with a count of 1.
+
+1. **Algorithm Structure:**
+```javascript
+var singleNumber = function(nums) {
+    const countMap = new Map();
+    
+    // Count occurrences
+    for (let num of nums) {
+        countMap.set(num, (countMap.get(num) || 0) + 1);
+    }
+    
+    // Find the number with count of 1
+    for (let [num, count] of countMap) {
+        if (count === 1) {
+            return num;
+        }
+    }
+};
+```
+
+2. **Time Complexity Breakdown:**
+   - First loop: O(n) to count all elements
+   - Second loop: O(n) to find element with count 1
+   - Map operations (get/set): O(1) average case
+   
+   - Total: O(n) + O(n) = O(n)
+
+**Mathematical Approach:**
+The mathematical approach works by using the formula: unique number = 2 * (sum of unique elements) - (sum of all elements).
+
+1. **Algorithm Structure:**
+```javascript
+var singleNumber = function(nums) {
+    const uniqueSet = new Set(nums);
+    let uniqueSum = 0;
+    let totalSum = 0;
+    
+    // Sum of unique elements
+    for (let num of uniqueSet) {
+        uniqueSum += num;
+    }
+    
+    // Sum of all elements
+    for (let num of nums) {
+        totalSum += num;
+    }
+    
+    // The unique number is: 2*uniqueSum - totalSum
+    return 2 * uniqueSum - totalSum;
+};
+```
+
+2. **Time Complexity Breakdown:**
+   - Creating Set from array: O(n)
+   - First loop (unique elements): O(n) in worst case (all elements unique)
+   - Second loop (all elements): O(n)
+   
+   - Total: O(n) + O(n) + O(n) = O(n)
+
+**Space Complexity Analysis:**
+
+| Approach | Space Usage | Explanation |
+|----------|-------------|-------------|
+| **XOR** | O(1) | Only one variable for result |
+| **Hash Table** | O(n) | Map stores up to n elements |
+| **Mathematical** | O(n) | Set stores up to n elements |
+
+**Space Complexity Details:**
+
+**XOR Approach:**
+- Only uses a single variable to store the result: O(1)
+- No additional data structures that grow with input size
+- Space complexity: O(1)
+
+**Hash Table Approach:**
+- Map stores each unique number and its count: O(n) in worst case
+- When all elements are unique, map contains n entries
+- Space complexity: O(n)
+
+**Mathematical Approach:**
+- Set stores each unique number: O(n) in worst case
+- When all elements are unique, set contains n entries
+- Two integer variables for sums: O(1)
+- Space complexity: O(n)
+
+**Practical Performance Characteristics:**
+- **XOR**: Most efficient in both time and space, no additional data structures
+- **Hash Table**: Uses more memory but conceptually straightforward
+- **Mathematical**: Uses more memory and is less intuitive than XOR approach
 
 ## Alternative Implementations
 

@@ -356,29 +356,127 @@ function getCharCountKey(str) {
 
 ### Complexity Analysis
 
+**Variable Definitions:**
+- **n**: Number of strings in the input array
+- **k**: Maximum length of a string in the input array
+- **m**: Number of unique anagram groups in the result
+
 **Time Complexity Comparison:**
 
-| Approach | Key Generation | Overall Time | Notes |
-|----------|----------------|--------------|-------|
-| **Sorting** | O(k log k) | O(n × k log k) | k = max string length |
-| **Counting** | O(k) | O(n × k) | More efficient for long strings |
-| **Prime Factorization** | O(k) | O(n × k) | Risk of integer overflow |
-| **Brute Force** | O(k) | O(n² × k) | Compare each string with all others |
+| Approach | Best Case | Average Case | Worst Case | Notes |
+|----------|-----------|--------------|------------|-------|
+| **Sorting** | O(n * k log k) | O(n * k log k) | O(n * k log k) | Sorting dominates |
+| **Character Counting** | O(n * k) | O(n * k) | O(n * k) | Linear with input size |
+| **Prime Factorization** | O(n * k) | O(n * k) | O(n * k) | Linear with input size |
+| **Direct Hashing** | O(n * k) | O(n * k) | O(n * k) | Linear with input size |
+
+**Detailed Time Complexity Analysis:**
+
+**Sorting Approach:**
+The sorting approach works by sorting the characters in each string to create a canonical form.
+
+1. **Algorithm Structure:**
+```javascript
+function groupAnagrams(strs) {
+  const map = new Map();
+  
+  for (const str of strs) {
+    // Sort characters to create canonical key
+    const key = str.split('').sort().join('');  // O(k log k)
+    
+    // Group strings with same key
+    if (map.has(key)) {
+      map.get(key).push(str);
+    } else {
+      map.set(key, [str]);
+    }
+  }
+  
+  return Array.from(map.values());
+}
+```
+
+2. **Time Complexity Breakdown:**
+   - For each of the n strings: O(1)
+   - Split string into characters: O(k)
+   - Sort characters: O(k log k)
+   - Join characters back: O(k)
+   - Map operations (has/get/set): O(1) average case
+   - Convert map values to array: O(m)
+   
+   - Total: O(n * k log k) for all strings + O(m) for result construction
+   - Simplified: O(n * k log k)
+
+**Character Counting Approach:**
+The character counting approach works by counting the frequency of each character to create a canonical form.
+
+1. **Algorithm Structure:**
+```
+function groupAnagrams(strs) {
+  const map = new Map();
+  
+  for (const str of strs) {
+    // Count character frequencies
+    const counts = new Array(26).fill(0);
+    for (const char of str) {
+      counts[char.charCodeAt(0) - 'a'.charCodeAt(0)]++;
+    }
+    
+    // Create canonical key from counts
+    const key = counts.join('#');
+    
+    // Group strings with same key
+    if (map.has(key)) {
+      map.get(key).push(str);
+    } else {
+      map.set(key, [str]);
+    }
+  }
+  
+  return Array.from(map.values());
+}
+```
+
+2. **Time Complexity Breakdown:**
+   - For each of the n strings: O(1)
+   - Count characters: O(k)
+   - Create key from counts: O(26) = O(1)
+   - Map operations (has/get/set): O(1) average case
+   - Convert map values to array: O(m)
+   
+   - Total: O(n * k) for all strings + O(m) for result construction
+   - Simplified: O(n * k)
 
 **Space Complexity Analysis:**
 
 | Approach | Space Usage | Explanation |
 |----------|-------------|-------------|
-| **Sorting** | O(n × k) | Store all strings in groups |
-| **Counting** | O(n × k) | Store all strings plus count keys |
-| **Prime Factorization** | O(n × k) | Store all strings, key is single number |
-| **Hash Table Overhead** | O(g) | g = number of groups |
+| **Sorting** | O(n * k + m * k) | Storage for strings and map keys |
+| **Character Counting** | O(n * k + m * 26) | Storage for strings and count arrays |
+| **Prime Factorization** | O(n * k + m) | Storage for strings and numeric keys |
+| **Direct Hashing** | O(n * k + m * k) | Storage for strings and map keys |
+
+**Space Complexity Details:**
+
+**Sorting Approach:**
+- Storage for input strings: O(n * k)
+- Map storage for keys: O(m * k) (m groups, each key up to k characters)
+- Map storage for values: O(n * k) (all strings stored in groups)
+- Result array: O(n * k)
+- Space complexity: O(n * k + m * k)
+
+**Character Counting Approach:**
+- Storage for input strings: O(n * k)
+- Map storage for keys: O(m * 26) = O(m) (m groups, each key is 26 integers)
+- Map storage for values: O(n * k) (all strings stored in groups)
+- Result array: O(n * k)
+- Space complexity: O(n * k + m)
 
 **Practical Performance Characteristics:**
-- **Sorting Approach**: Simple but slower for long strings
-- **Counting Approach**: Faster for long strings but more complex
-- **Memory Usage**: All approaches store same result data
-- **Cache Efficiency**: Sorting may have better cache locality
+- **Sorting**: Simple to implement but slower for long strings due to O(k log k) sorting
+- **Character Counting**: Faster and more predictable, especially for longer strings
+- **Memory Usage**: Character counting uses less memory for keys
+- **Cache Efficiency**: Character counting has better cache locality
 
 ### Real-World Applications
 
@@ -604,6 +702,22 @@ console.assert(groupAnagrams(singleChars).length === 26); // Each unique
 - **Performance Optimization**: Choosing algorithms based on input characteristics
 - **Memory Management**: Efficient storage and retrieval patterns
 - **Edge Case Robustness**: Handling all possible input variations
+
+### Complexity Analysis
+
+**Variable Definitions:**
+- **n**: Number of strings in the input array
+- **k**: Maximum length of a string in the input array
+- **m**: Number of unique anagram groups in the result
+
+**Time Complexity Comparison:**
+
+| Approach | Best Case | Average Case | Worst Case | Notes |
+|----------|-----------|--------------|------------|-------|
+| **Sorting** | O(n * k log k) | O(n * k log k) | O(n * k log k) | Sorting dominates |
+| **Character Counting** | O(n * k) | O(n * k) | O(n * k) | Linear with input size |
+| **Prime Factorization** | O(n * k) | O(n * k) | O(n * k) | Linear with input size |
+| **Direct Hashing** | O(n * k) | O(n * k) | O(n * k) | Linear with input size |
 
 ### Interview Readiness Indicators
 
