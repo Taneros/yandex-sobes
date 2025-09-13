@@ -28,8 +28,7 @@
  * @param {string} s
  * @return {boolean}
  */
-var isValid = function(s) {
-    
+var isValid = function (s) {
 };
 
 // Test cases for verification
@@ -43,3 +42,11 @@ console.log(isValid("(]")); // Should return false
 console.log(isValid("([)]")); // Should return false
 console.log(isValid("[")); // Should return false
 console.log(isValid("]")); // Should return false
+
+// Additional test cases
+console.log("Testing additional cases...");
+console.log(isValid("")); // Should return true (empty string is valid)
+console.log(isValid("((()))")); // Should return true
+console.log(isValid("([{}])")); // Should return true
+console.log(isValid("([{}]")); // Should return false
+console.log(isValid("]{}[")); // Should return false
