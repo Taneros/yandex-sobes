@@ -113,7 +113,7 @@ var mergeKLists = function (lists) {
 ```
 
 **Second Solution (Sequential Merging):**
-``javascript
+```javascript
 var mergeKLists2 = function (lists) {
   if (lists.length === 0 || lists == null) {
     return null

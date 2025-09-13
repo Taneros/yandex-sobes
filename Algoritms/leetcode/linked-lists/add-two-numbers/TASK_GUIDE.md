@@ -435,6 +435,9 @@ function addTwoNumbers(l1, l2, carry = 0) {
 - Local variables per call: O(1)
 - Total space complexity: O(max(m, n)) for the output + O(max(m, n)) for call stack = O(max(m, n))
 
+  TODO add **Worst Case Space Scenario:**
+  add **Best Case Space Scenario:**
+
 **Practical Performance Characteristics:**
 - **Standard Implementation**: Most memory efficient, no call stack overhead
 - **Recursive Implementation**: More elegant but uses additional stack space

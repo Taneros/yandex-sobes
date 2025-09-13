@@ -57,6 +57,19 @@ https://leetcode.com/problems/group-anagrams/
 
 "Valid Parentheses" - Идеальная задача для отработки стека.
 [text](https://leetcode.com/problems/valid-parentheses/description/)
+Goal: Master the basic push/pop pattern for matching pairs.
+
+Medium Daily Temperatures:
+[text](https://leetcode.com/problems/daily-temperatures/)
+
+Goal: Learn the "Monotonic Stack" pattern for efficient array analysis (finding next greater element).
+
+Medium Evaluate Reverse Polish Notation:
+[text](https://leetcode.com/problems/evaluate-reverse-polish-notation/)
+
+Goal: Learn to use a stack for evaluating expressions and storing intermediate computational state.
+
+This sequence will give you a strong, well-rounded foundation in stack-based algorithms, covering the three most important patterns you're likely to see in an interview.
 
 🔎 5. Binary Search (Бинарный поиск)
 Теория к изучению: Принцип "разделяй и властвуй". Условия применимости: массив должен быть отсортирован. Важность корректного определения границ.

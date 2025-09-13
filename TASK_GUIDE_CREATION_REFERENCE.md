@@ -149,6 +149,7 @@ Brief description of the task series, covering [key concepts]. This series demon
 ```
 
 ### Complexity Analysis Requirements
+(should state variables used in big O notation below the tables)
 - **Time Complexity**: Big O notation with explanation
 - **Space Complexity**: Memory usage analysis
 - **Best/Worst Cases**: Scenario-based analysis

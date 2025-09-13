@@ -95,7 +95,7 @@ This problem demonstrates fundamental linked list operations and reveals several
 The user progressed through a sophisticated understanding of the iterative approach with dummy node pattern:
 
 **User's Final Implementation:**
-```
+```javascript
 var mergeTwoLists = function(list1, list2) {
     const dummy = ListNode(-Infinity)
     let tail = dummy
