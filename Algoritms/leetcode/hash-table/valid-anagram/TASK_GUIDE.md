@@ -90,7 +90,7 @@ The user progressed through a sophisticated understanding of the one-Map approac
 4. **Optimization Insight**: Deleting zero-count entries for memory efficiency
 
 **User's Final Implementation:**
-```
+```javascript
 function isAnagram(s, t) {
   if(s.length !== t.length) {
     return false

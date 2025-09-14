@@ -183,7 +183,7 @@ var mergeTwoLists = function(list1, list2) {
 **ES6 Solutions:**
 
 1. **Iterative with Dummy Node (Corrected):**
-```
+```javascript
 function mergeTwoLists(list1, list2) {
   const dummy = new ListNode(-Infinity);
   let tail = dummy;
@@ -207,7 +207,7 @@ function mergeTwoLists(list1, list2) {
 ```
 
 2. **Recursive Approach:**
-```
+```javascript
 function mergeTwoLists(list1, list2) {
   // Base cases
   if (list1 === null) return list2;
@@ -225,7 +225,7 @@ function mergeTwoLists(list1, list2) {
 ```
 
 3. **Iterative without Dummy Node:**
-```
+```javascript
 function mergeTwoLists(list1, list2) {
   // Handle empty lists
   if (!list1) return list2;
@@ -257,7 +257,7 @@ function mergeTwoLists(list1, list2) {
 **Pre-ES6 Solutions:**
 
 1. **Classic Iterative Approach:**
-```
+```javascript
 function mergeTwoLists(list1, list2) {
   var dummy = new ListNode(-Infinity);
   var tail = dummy;
@@ -281,7 +281,7 @@ function mergeTwoLists(list1, list2) {
 ```
 
 2. **Recursive (Pre-ES6 Compatible):**
-```
+```javascript
 function mergeTwoLists(list1, list2) {
   if (list1 === null) return list2;
   if (list2 === null) return list1;

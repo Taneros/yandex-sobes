@@ -96,7 +96,7 @@ The user demonstrated excellent algorithmic thinking and understanding of the co
 ```
 
 **User's Final Implementation:**
-```
+```javascript
 var twoSum = function(nums, target) {
   const numsMap = new Map()
 

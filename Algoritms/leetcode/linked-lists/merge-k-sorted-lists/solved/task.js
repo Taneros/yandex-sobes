@@ -141,6 +141,22 @@ var mergeKLists2 = function (lists) {
   return lists[0]
 };
 
+function mergeKLists3 (lists) {
+    if (lists.length === 0 || lists == null) {
+    return null
+  }
+
+  if (lists.length === 1) {
+    return lists[0]
+  }
+
+  const mid = Math.floor(lists.length / 2)
+  const left = mergeKLists3(lists.slice(0, mid))
+  const right = mergeKLists3(lists.slice(mid))
+
+  return mergeTwoList(left, right)
+}
+
 // Test Cases:
 // Normal Test Scenarios:
 // Basic merge with three lists

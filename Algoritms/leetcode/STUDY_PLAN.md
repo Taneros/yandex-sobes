@@ -128,7 +128,11 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 
 Задачи:
 
+"Classic QuickSort" 
+[text](https://leetcode.com/problems/sort-an-array/)
+
 "Merge Intervals" - Классическая задача на работу с интервалами, требует сортировки.
+[text](https://leetcode.com/problems/merge-intervals/)
 
 🎯 10. Heap (Куча) / Priority Queue (Очередь с приоритетом)
 Теория к изучению: Структура данных "куча" (min-heap, max-heap), ее свойства и сложность операций.
