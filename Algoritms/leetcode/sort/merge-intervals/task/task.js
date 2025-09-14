@@ -20,12 +20,57 @@
  */
 
 /**
+ * 
+ * solution 
+ * 
+ * [a,b] and [c,d]
+ * 
+ * overlap when
+ * 
+ * a <= c <= b
+ * 
+ * adjacent b+1 == c
+ * 
+ * 
+ * 
+ */
+
+/**
  * @param {number[][]} intervals
  * @return {number[][]}
  */
 var merge = function(intervals) {
-    // Your implementation here
+   if(intervals.length < 2) {
+    return intervals
+   }
+
+   const sortedIntervals = intervals.sort((a, b) => a[0] - b[0]);
+
+   const result = [sortedIntervals[0]]
+
+   for(let i = 1; i < sortedIntervals.length; i++) {
+      const last = result[result.length-1]
+      const lastEnd = last[1]
+      const current = sortedIntervals[i]
+      const currentStart = current[0]
+
+      if(currentStart <= lastEnd) {
+        last[1] = Math.max(last[1], current[1])
+      } else {
+        result.push(current)
+      }
+   }
+
+   return result
 };
+
+// /**
+//  * @param {number[][]} intervals
+//  * @return {number[][]}
+//  */
+// var merge = function(intervals) {
+//     // Your implementation here
+// };
 
 // Test cases for verification
 console.log("Testing basic cases...");
