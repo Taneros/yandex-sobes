@@ -131,6 +131,9 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 "Classic QuickSort" 
 [text](https://leetcode.com/problems/sort-an-array/)
 
+"Classic Merge Sort"
+[text](https://leetcode.com/problems/merge-sorted-array/description/)
+
 "Merge Intervals" - Классическая задача на работу с интервалами, требует сортировки.
 [text](https://leetcode.com/problems/merge-intervals/)
 
