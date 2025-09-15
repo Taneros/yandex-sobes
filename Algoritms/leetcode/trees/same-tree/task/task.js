@@ -100,7 +100,7 @@ var isSameTree2 = function(p, q) {
     const [curr_p, curr_q] = queue.shift()
 
     if(curr_p == null && curr_q == null) {
-      break
+      continue
     }
     
     if(curr_p == null || curr_q == null) {
