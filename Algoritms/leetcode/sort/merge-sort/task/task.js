@@ -17,13 +17,141 @@
  * -5 * 10^4 <= nums[i] <= 5 * 10^4
  */
 
+
+/**
+ * Solution
+ * 
+ * arr = [5,2,3,1]
+ * 
+ * mid = arr.len /2
+ * 
+ * left = arr.slice(0, mid)
+ * right = arr.slice(mid)
+ * 
+ * sortedLeft = sortArray(left)
+ * sortedRight = sortArray(right)
+ * 
+ * 
+ * 
+ * merge(lArr, rArr) {
+ * 
+ * result = []
+ * 
+ * let i = 0
+ * 
+ * let j = 0
+ * 
+ * while(i < lArr.length && j < rArr.length) {
+ *      if(lArr[i] < rArr[j]) {
+ *          result.push(lArr[i])
+ *          i++
+ *      } else {
+ *          result.push(rArr[j])
+ *          j++
+ *      }
+ * 
+ * if(i === lArr.length) {
+  *  result.push(...rArr.slice(j))
+ * } else {
+ *  result.push(...lArr.slice(i))
+ * }
+ * 
+ * return result
+ * }
+ * 
+ * }
+ * 
+ * 
+ * return merge(sortedLeft, sortedRight)
+ * 
+ */
+
 /**
  * @param {number[]} nums
  * @return {number[]}
  */
 var sortArray = function(nums) {
-    // Your implementation here
+    if (nums.length <= 1) return nums;
+
+    const mid = Math.floor(nums.length / 2)
+
+    const leftArr = nums.slice(0, mid)
+    const rightArr = nums.slice(mid)
+
+    const sortedLeft = sortArray(leftArr)
+    const sortedRight = sortArray(rightArr)
+
+    const mergeTwo = (leftA, rightA) => {
+      const result = []
+
+      let i = 0
+
+      let j = 0
+
+      while(i < leftA.length && j < rightA.length) {
+        if(leftA[i] <= rightA[j]) {
+          result.push(leftA[i])
+          i++
+        } else {
+          result.push(rightA[j])
+          j++
+        }
+
+      }
+
+      if(i < leftA.length) {
+        result.push(...leftArr.slice(i))
+      } else {
+        result.push(...rightA.slice(j))
+      }
+
+      return result
+    }
+
+    return mergeTwo(sortedLeft, sortedRight)
+
 };
+
+var sortArray2 = function(nums) {
+    if (nums.length <= 1) return nums;
+
+    const mid = Math.floor(nums.length / 2)
+
+    const leftArr = nums.slice(0, mid)
+    const rightArr = nums.slice(mid)
+
+    const sortedLeft = sortArray2(leftArr)
+    const sortedRight = sortArray2(rightArr)
+
+    const mergeTwo = (leftA, rightA) => {
+      const result = []
+
+      
+
+      while(leftA.length &&rightA.length) {
+        if(leftA[0] <= rightA[0]) {
+          result.push(leftA.shift())
+        } else {
+          result.push(rightA.shift())
+        }
+
+      }
+
+      return result.concat(leftA, rightA)
+    }
+
+    return mergeTwo(sortedLeft, sortedRight)
+
+};
+
+
+// /**
+//  * @param {number[]} nums
+//  * @return {number[]}
+//  */
+// var sortArray = function(nums) {
+//     // Your implementation here
+// };
 
 // Test cases for verification
 console.log("Testing basic cases...");
