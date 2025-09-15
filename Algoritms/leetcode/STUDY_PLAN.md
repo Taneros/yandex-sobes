@@ -109,14 +109,19 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 Задачи по возрастающей сложности:
 
 "Same Tree" - Базовое понимание рекурсивного обхода деревьев.
+[text](https://leetcode.com/problems/same-tree/)
 
 "Symmetric Tree" - Развитие идеи рекурсивного сравнения.
+[text](https://leetcode.com/problems/symmetric-tree/)
 
 "Balanced Binary Tree" - Классика, проверка свойств дерева через рекурсию.
+[text](https://leetcode.com/problems/balanced-binary-tree/)
 
 "Path Sum II" - Классический DFS с backtracking.
+[text](https://leetcode.com/problems/path-sum-ii/)
 
 "Number of Islands" - Классическое применение BFS/DFS на матрице (сетке).
+[text](https://leetcode.com/problems/number-of-islands/)
 
 ♻️ 8. DFS/BFS (продолжение) и Backtracking
 Задача "Number of Islands" уже была в предыдущем блоке.
