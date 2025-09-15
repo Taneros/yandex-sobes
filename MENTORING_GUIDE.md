@@ -217,6 +217,167 @@ Create detailed task guides including:
 ### Recommended Next Steps
 ```
 
+### Standardized Task Guide Format (Post-Implementation)
+
+After a user has attempted a problem and received feedback, a comprehensive TASK_GUIDE.md should be created with the following structure:
+
+```markdown
+# [Problem Name] - Complete Guide
+
+## Overview
+[Brief description of the problem and learning objectives]
+
+## Task N: [Problem Name]
+
+### Problem Statement
+[Complete problem description with function signature and examples]
+
+### Core Requirements
+[List of key requirements for the solution]
+
+**Expected Behavior:**
+[Code examples showing expected input/output]
+
+### Initial Guiding Questions
+
+**Core Concepts:**
+[4-5 questions about fundamental concepts]
+
+**Implementation Strategy:**
+[4-5 questions about implementation approach]
+
+## Solution Analysis
+
+### User's Implementation Approach
+[Analysis of the user's approach, strengths, and areas for improvement]
+
+### Time and Space Complexity
+[Detailed complexity analysis with breakdown]
+
+### [Concept-Specific Details]
+[Any problem-specific concepts like stability, in-place operations, etc.]
+
+## Feedback on User's Implementation
+
+### Strengths:
+[Positive aspects of the user's solution]
+
+### Areas for Improvement:
+[Constructive feedback on issues found]
+
+### Corrected Version of User's Implementation:
+[Fixed version of user's code with explanations]
+
+## Alternative Implementations
+
+### 1. [Approach Name] (More [Specific Benefit])
+[Implementation with explanation]
+
+**[Complexity/Performance Characteristics]:** [Details]
+
+### 2. [Approach Name]
+[Implementation with explanation]
+
+### 3. [Approach Name]
+[Implementation with explanation]
+
+## Complexity Analysis Comparison
+
+### Time Complexity Analysis:
+
+| Approach | Best Case | Average Case | Worst Case | Notes |
+|----------|-----------|--------------|------------|-------|
+| **User's Implementation** | O(?) | O(?) | O(?) | [Notes] |
+| **[Approach 1]** | O(?) | O(?) | O(?) | [Notes] |
+| **[Approach 2]** | O(?) | O(?) | O(?) | [Notes] |
+
+### Detailed Time Complexity Breakdown:
+
+**[Approach Name]:**
+[Explanation of how the approach works]
+
+1. **Algorithm Structure:**
+[Code snippet showing the approach]
+
+2. **Time Complexity Breakdown:**
+   - [Operation]: O(?) - [Explanation]
+   - [Operation]: O(?) - [Explanation]
+   ...
+   - **Total Time Complexity**: O(?) [Derivation/Explanation]
+
+**Best Case Scenario:**
+- Input: [Example]
+- Operations: [Description]
+- Time Complexity: O(?)
+
+**Average Case Scenario:**
+- Input: [Example]
+- Operations: [Description]
+- Time Complexity: O(?)
+
+**Worst Case Scenario:**
+- Input: [Description]
+- Operations: [Description]
+- Time Complexity: O(?)
+
+### Space Complexity Analysis:
+
+| Approach | Space Usage | Explanation |
+|----------|-------------|-------------|
+| **User's Implementation** | O(?) | [Explanation] |
+| **[Approach 1]** | O(?) | [Explanation] |
+| **[Approach 2]** | O(?) | [Explanation] |
+
+### Space Complexity Details:
+
+**[Approach Name]:**
+- [Component]: O(?) - [Explanation]
+- [Component]: O(?) - [Explanation]
+...
+- Total space complexity: O(?)
+
+**Best Case Space Scenario:**
+- Input: [Example]
+- Operations: [Description]
+- Space Complexity: O(?)
+
+**Worst Case Space Scenario:**
+- Input: [Description]
+- Operations: [Description]
+- Space Complexity: O(?)
+
+### Practical Performance Characteristics:
+- **Time Efficiency**: [Details]
+- **Space Efficiency**: [Details]
+- **Cache Performance**: [Details]
+- **[Relevant Characteristic]**: [Details]
+
+## Key Learning Points
+
+1. **[Concept]**: [Explanation]
+2. **[Concept]**: [Explanation]
+...
+
+## Common Pitfalls
+
+1. **[Pitfall]** - [Explanation and how to avoid]
+2. **[Pitfall]** - [Explanation and how to avoid]
+...
+
+## [Problem-Specific Section - e.g., When to Use This Algorithm]
+
+[Problem-specific guidance on when to use this approach]
+
+## [Comparison Section - e.g., Comparison with Related Algorithms]
+
+| Aspect | [Algorithm 1] | [Algorithm 2] |
+|--------|---------------|---------------|
+| [Metric] | [Value] | [Value] |
+...
+
+[Additional content as appropriate for the problem]
+```
+
 ## Advanced Mentoring Techniques
 
 ### 1. Connecting Concepts
