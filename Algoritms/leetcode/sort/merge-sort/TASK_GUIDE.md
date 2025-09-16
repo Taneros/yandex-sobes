@@ -75,7 +75,7 @@ Merge sort is a stable sorting algorithm, meaning that equal elements maintain t
 2. **Space efficiency** - Creating new arrays with `slice()` at each recursive call increases space complexity
 
 ### Corrected Version of Your Implementation:
-```
+```javascript
 var sortArray = function(nums) {
     if (nums.length <= 1) return nums;
 
@@ -120,7 +120,7 @@ var sortArray = function(nums) {
 ### 1. In-Place Merge Sort (More Memory Efficient)
 This approach reduces space complexity by working with indices rather than creating new arrays:
 
-```
+```javascript
 var sortArray = function(nums) {
     if (!nums || nums.length <= 1) return nums;
     
@@ -177,7 +177,7 @@ var sortArray = function(nums) {
 ### 2. Iterative Merge Sort
 An iterative approach that avoids recursion:
 
-```
+```javascript
 var sortArray = function(nums) {
     if (!nums || nums.length <= 1) return nums;
     
@@ -227,7 +227,7 @@ var sortArray = function(nums) {
 ### 3. Bottom-Up Merge Sort
 Another iterative approach that builds the solution from the bottom up:
 
-```
+```javascript
 var sortArray = function(nums) {
     if (!nums || nums.length <= 1) return nums;
     

@@ -85,7 +85,7 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 "Guess Number Higher or Lower" - Классическое применение бинарного поиска.
 [text](https://leetcode.com/problems/guess-number-higher-or-lower/)
 
-"Search a 2D Matrix" - ÐÐ»Ð°Ð³Ð¸ÑÐµÐ½Ð¸Ðµ ÑÐºÐ°ÑÐ¾Ð»ÑÐ½Ð¸Ðµ Ð²Ð¾Ð´Ð½Ð°Ð¹Ð¼ Ð¿Ð¾ÑÐ°Ð·Ð°Ñ.
+"Search a 2D Matrix" - Двумерный поиск.
 [text](https://leetcode.com/problems/search-a-2d-matrix/)
 
 "Find Minimum in Rotated Sorted Array" - Понимание модифицированного бинарного поиска.

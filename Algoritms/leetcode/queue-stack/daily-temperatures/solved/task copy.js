@@ -105,7 +105,7 @@ var dailyTemperatures = function(temperatures) {
     return result
 };
 
-var dailyTemperatures = function(temperatures) {
+var dailyTemperatures2 = function(temperatures) {
     const result = new Array(temperatures.length).fill(0)
 
     const stack = [] 
@@ -125,8 +125,8 @@ var dailyTemperatures = function(temperatures) {
 
         while(stack.length !== 0 ) {
             
-            const lastStack = stack[stack.length-1]
-            const prevTemp = temperatures[lastStack]
+            const lastStackIdx = stack[stack.length-1]
+            const prevTemp = temperatures[lastStackIdx]
 
             
             if (temp <= prevTemp) {

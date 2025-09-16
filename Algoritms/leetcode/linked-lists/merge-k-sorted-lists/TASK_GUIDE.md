@@ -160,14 +160,24 @@ var mergeKLists2 = function (lists) {
 
 **Divide and Conquer Algorithm Execution Table:**
 
-For lists = [[1,4,5],[1,3,4],[2,6],[7,8]] (k=4):
+The interval-based approach uses a tree-like merging pattern where the interval doubles in each iteration, effectively halving the problem size:
 
-| Interval | i Values | Merges Performed | Lists State After |
-|----------|----------|------------------|-------------------|
-| Initial | - | - | [[1,4,5],[1,3,4],[2,6],[7,8]] |
-| 1 | 0,2 | [0,1] and [2,3] | [[1,3,4,4,5],[2,6,7,8],_,_] |
-| 2 | 0 | [0,2] | [[1,2,3,4,4,5,6,7,8],_,_,_] |
-| 4 | - | None (4 ≥ 4) | Return lists[0] |
+For lists = \[[1,4,5],[1,3,4],[2,6],[7,8]] (k=4):
+
+| Interval | i Values | Merges Performed | Lists State After | Explanation |
+|----------|----------|------------------|-------------------|-------------|
+| Initial | - | - | \[[1,4,5],[1,3,4],[2,6],[7,8]] | Initial state with 4 lists |
+| 1 | 0,2 | [0,1] and [2,3] | \[[1,3,4,4,5],[2,6,7,8],_,_] | Merge adjacent pairs: lists[0] with lists[1], lists[2] with lists[3] |
+| 2 | 0 | [0,2] | \[[1,2,3,4,4,5,6,7,8],_,_,_] | Merge pairs that are 2 intervals apart: lists[0] with lists[2] |
+| 4 | - | None (4 ≥ 4) | Return lists[0] | Interval equals list length, merging complete |
+
+**How Interval Doubling Works:**
+1. **Interval = 1**: Merge lists that are 1 position apart (adjacent pairs)
+2. **Interval = 2**: Merge lists that are 2 positions apart (results from previous step)
+3. **Interval = 4**: Merge lists that are 4 positions apart
+4. **Continue until interval ≥ lists.length**
+
+This approach creates a balanced binary tree of merges, ensuring O(log k) levels where k is the number of lists.
 
 **Sequential Merging Execution Table:**
 
@@ -175,8 +185,8 @@ For lists = [[1,4,5],[1,3,4],[2,6]]:
 
 | Iteration | list1 | list2 | Merged | Lists State |
 |-----------|-------|-------|--------|-------------|
-| 1 | [1,4,5] | [1,3,4] | [1,1,3,4,4,5] | [[2,6],[1,1,3,4,4,5]] |
-| 2 | [2,6] | [1,1,3,4,4,5] | [1,1,2,3,4,4,5,6] | [[1,1,2,3,4,4,5,6]] |
+| 1 | [1,4,5] | [1,3,4] | [1,1,3,4,4,5] | \[[2,6],[1,1,3,4,4,5]] |
+| 2 | [2,6] | [1,1,3,4,4,5] | [1,1,2,3,4,4,5,6] | \[[1,1,2,3,4,4,5,6]] |
 | 3 | - | - | - | Return lists[0] |
 
 ### Alternative Implementations

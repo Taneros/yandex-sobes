@@ -85,8 +85,6 @@ var sortArray = function (nums) {
 };
 
 
-
-
 var sortArray = function(nums) {
     // Handle edge cases
     if (!nums || nums.length <= 1) {

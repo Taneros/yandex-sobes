@@ -41,23 +41,136 @@ sortArray([5,1,1,2,0,0])    // → [0,0,1,1,2,5]
 
 ## Solution Analysis
 
-### Your Implementation
-Your corrected implementation uses a simple but effective approach:
-1. Choose the last element as the pivot
-2. Partition the array into elements less than the pivot and elements greater than or equal to the pivot
-3. Recursively sort both partitions
-4. Combine the results with the pivot in the middle
+### Your Implementation Approach
+The quick sort problem can be solved elegantly using a divide-and-conquer approach:
+1. **Choose a Pivot**: Select an element from the array to act as the pivot
+2. **Partition**: Rearrange the array so elements smaller than the pivot come before it, and elements greater come after it
+3. **Recursively Sort**: Apply the same process to the subarrays on both sides of the pivot
+4. **Combine Results**: Since we're sorting in-place (or creating new arrays), the combination happens naturally
 
-This approach correctly handles the edge cases and avoids the infinite recursion issue by ensuring the pivot is not included in either partition during recursive calls.
+The key insight is that after partitioning, the pivot is in its final sorted position, so we only need to sort the elements on either side of it.
+
+## Feedback on Your Implementation
+
+You've implemented a clear and correct version of the quick sort algorithm that follows the divide-and-conquer paradigm effectively. Let's analyze your implementation in detail:
+
+### Your Implementation (Lines 57-85 in solved/task.js)
+```javascript
+var sortArray = function (nums) {
+  // Handle edge cases
+  if (!nums || nums.length <= 1) {
+    return nums;
+  }
+
+  // Choose the last element as pivot
+  const pivot = nums[nums.length - 1];
+  
+  // Partition array into elements less than pivot and greater/equal to pivot
+  const left = [];
+  const right = [];
+  
+  // Process all elements except the pivot (which is the last element)
+  for (let i = 0; i < nums.length - 1; i++) {
+    if (nums[i] < pivot) {
+      left.push(nums[i]);
+    } else {
+      right.push(nums[i]);
+    }
+  }
+  
+  // Recursively sort left and right partitions and combine results
+  return [...sortArray(left), pivot, ...sortArray(right)];
+};
+```
+
+**Strengths:**
+1. **Correct Logic**: Your implementation correctly handles all the base cases and recursive steps
+2. **Clean Structure**: The code is well-structured and easy to follow
+3. **Proper Base Cases**: You correctly handle null arrays and single-element arrays
+4. **Clear Partitioning**: The partitioning logic is straightforward and easy to understand
+5. **Proper Pivot Exclusion**: You correctly exclude the pivot from recursive calls, avoiding infinite recursion
+
+**Areas for Improvement:**
+1. **Space Complexity**: Creating new arrays for each partition results in O(n) space complexity, which could be improved with an in-place approach
+2. **Pivot Selection**: Always choosing the last element as pivot can lead to worst-case O(n²) performance on already sorted arrays
 
 ### Time and Space Complexity
-- **Time Complexity**: 
-  - Average case: O(n log n)
-  - Worst case: O(n²) - occurs when the pivot is always the smallest or largest element
-  - Best case: O(n log n)
-- **Space Complexity**: 
-  - O(log n) for the recursion stack in the average case
-  - O(n) in the worst case for the recursion stack
+
+#### Detailed Complexity Analysis of Your Implementation
+
+Let's analyze the time and space complexity of your implementation in detail:
+
+**Time Complexity Analysis:**
+
+Let T(n) be the time complexity of sorting an array of n elements.
+
+1. **Partitioning Step**: O(n)
+   - The for loop iterates through n-1 elements
+   - Each iteration performs a constant-time comparison and potential array push operation
+   - Total time for partitioning: O(n)
+
+2. **Recursive Calls**: 
+   - In the best/average case, the pivot divides the array into two roughly equal parts
+   - This results in the recurrence relation: T(n) = 2T(n/2) + O(n)
+   - Using the Master Theorem or recursion tree method, this solves to O(n log n)
+   
+   - In the worst case (when the pivot is always the smallest or largest element), 
+     the partitioning is highly unbalanced:
+     T(n) = T(n-1) + T(0) + O(n) = T(n-1) + O(n)
+     This recurrence solves to O(n²)
+
+3. **Combining Results**: O(n)
+   - The spread operator ([...left, pivot, ...right]) creates a new array
+   - This operation takes O(n) time where n is the total number of elements
+
+**Detailed Recurrence Relations:**
+
+**Best/Average Case:**
+T(n) = 2T(n/2) + O(n) + O(n) = 2T(n/2) + O(n)
+Solution: T(n) = O(n log n)
+
+**Worst Case:**
+T(n) = T(n-1) + T(0) + O(n) + O(n) = T(n-1) + O(n)
+Solution: T(n) = O(n²)
+
+**Why Different Cases Occur:**
+- **Best Case**: Pivot consistently divides array into two equal halves
+- **Average Case**: Pivot consistently divides array into reasonably balanced partitions
+- **Worst Case**: Pivot is always the smallest/largest element (e.g., sorted array with last element as pivot)
+
+**Space Complexity Analysis:**
+
+1. **Auxiliary Space for Arrays**: 
+   - In each recursive call, we create two new arrays (left and right)
+   - The total size of these arrays across all recursion levels is O(n)
+   - However, at any given time, we only hold arrays for the current recursion depth
+
+2. **Recursion Stack Space**:
+   - **Best/Average Case**: O(log n) - Balanced recursion tree has log n depth
+   - **Worst Case**: O(n) - Linear recursion tree has n depth
+
+3. **Total Space Complexity**:
+   - **Best/Average Case**: O(n) for auxiliary arrays + O(log n) for recursion = O(n)
+   - **Worst Case**: O(n) for auxiliary arrays + O(n) for recursion = O(n)
+
+**Detailed Space Usage Breakdown:**
+
+At any point in the recursion:
+- Current level: O(n) space for the current array
+- Recursive calls: O(depth) space for the call stack
+- Accumulated auxiliary arrays across levels: O(n) total
+
+The key insight is that while we create new arrays at each level, we don't accumulate them indefinitely because of the recursive nature - once a recursive call completes, its arrays can be garbage collected.
+
+**Comparison with Alternative Implementations:**
+
+Your implementation trades space for simplicity:
+- **Pros**: Easy to understand and implement, naturally handles edge cases
+- **Cons**: Uses O(n) auxiliary space due to creating new arrays, whereas in-place versions use O(log n) space
+
+In contrast, in-place implementations like Lomuto partition:
+- **Pros**: O(log n) space complexity in average case
+- **Cons**: More complex implementation, modifies input array
 
 ## Alternative Implementations
 
@@ -66,7 +179,7 @@ This implementation sorts the array in-place, reducing space complexity:
 
 ```javascript
 function quickSortLomuto(nums) {
-  if (!nums || nums.length <= 1) return nums;
+  if (!nums || nums.length <= 1) return nums; // base case for recursion
   
   function quickSortHelper(arr, low, high) {
     if (low < high) {
@@ -269,25 +382,19 @@ function quickSortIterative(nums) {
 
 ## Key Learning Points
 
-1. **Partitioning is Critical**: The way you partition the array significantly affects the algorithm's performance and correctness.
-
-2. **Pivot Selection Matters**: Choosing a good pivot can make the difference between O(n log n) and O(n²) performance.
-
-3. **Avoiding Infinite Recursion**: Always ensure the pivot is not included in the recursive calls to prevent infinite recursion.
-
-4. **Space-Time Tradeoffs**: In-place sorting reduces space complexity but may be more complex to implement.
-
-5. **Handling Duplicates**: For arrays with many duplicate elements, three-way partitioning can be more efficient.
+1. **Divide-and-Conquer**: Quick sort is a classic example of the divide-and-conquer algorithmic paradigm
+2. **Partitioning Strategies**: Different partitioning schemes (Lomuto, Hoare) have different trade-offs
+3. **Pivot Selection**: The choice of pivot significantly affects performance
+4. **Space-Time Tradeoffs**: Your implementation prioritizes clarity over space efficiency
+5. **Recursion Management**: Properly managing recursion depth is crucial to avoid stack overflow
 
 ## Common Pitfalls
 
-1. **Including the Pivot in Partitions**: This leads to infinite recursion as we saw in the initial implementation.
-
-2. **Incorrect Base Cases**: Not properly handling edge cases like empty arrays or single elements.
-
-3. **Off-by-One Errors**: Common in partitioning schemes, especially with index management.
-
-4. **Not Copying the Input Array**: Modifying the input array directly when the problem expects a new sorted array.
+1. **Including the Pivot in Partitions**: This leads to infinite recursion as we saw in the initial implementation
+2. **Incorrect Base Cases**: Not properly handling edge cases like empty arrays or single elements
+3. **Off-by-One Errors**: Common in partitioning schemes, especially with index management
+4. **Not Copying the Input Array**: Modifying the input array directly when the problem expects a new sorted array
+5. **Poor Pivot Selection**: Always choosing the same element can lead to worst-case performance
 
 ## When to Use Quick Sort
 
