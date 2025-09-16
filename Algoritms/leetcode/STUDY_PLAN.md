@@ -6,7 +6,7 @@
 📚 1. Основы: Сложность алгоритмов и простые структуры данных
 Теория к изучению: Понимание нотации Big O (временная и пространственная сложность). Основы массивов, строк, хеш-таблиц (словарей), их основные операции и сложность .
 
-Перед решением 任何 задач убедитесь, что вы уверенно оцениваете сложность своего кода. Это базовое требование на любом собеседовании .
+Перед решением любых задач убедитесь, что вы уверенно оцениваете сложность своего кода. Это базовое требование на любом собеседовании .
 
 🧩 2. Hash Table (Хеш-таблицы) - Начинаем с самого полезного
 Теория к изучению: Принцип работы хеш-таблицы, коллизии и методы их разрешения. Понимание, почему операции get и put в среднем выполняются за O(1).
@@ -50,6 +50,9 @@ https://leetcode.com/problems/group-anagrams/
 "Add Two Numbers" - Задача на аккуратную реализацию и работу с памятью.
 [text](https://leetcode.com/problems/add-two-numbers/description/)
 
+🆕 "Reverse Nodes in k-Group" - This is the exact problem from the note. It's the harder, more general version. Practice this.
+[Text](https://leetcode.com/problems/reverse-nodes-in-k-group/)
+
 ⚖️ 4. Queue / Stack (Очереди и Стеки)
 Теория к изучению: Принципы LIFO (стек) и FIFO (очередь). Их применение в алгоритмах.
 
@@ -77,12 +80,16 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 Задачи по возрастающей сложности:
 
 "Binary Search" - Каноническая реализация, которую нужно знать наизусть.
+[text](https://leetcode.com/problems/binary-search/)
 
 "Guess Number Higher or Lower" - Классическое применение бинарного поиска.
+[text](https://leetcode.com/problems/guess-number-higher-or-lower/)
 
-"Search a 2D Matrix" - Применение бинарного поиска в двумерном массиве.
+"Search a 2D Matrix" - ÐÐ»Ð°Ð³Ð¸ÑÐµÐ½Ð¸Ðµ ÑÐºÐ°ÑÐ¾Ð»ÑÐ½Ð¸Ðµ Ð²Ð¾Ð´Ð½Ð°Ð¹Ð¼ Ð¿Ð¾ÑÐ°Ð·Ð°Ñ.
+[text](https://leetcode.com/problems/search-a-2d-matrix/)
 
 "Find Minimum in Rotated Sorted Array" - Понимание модифицированного бинарного поиска.
+[text](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
 
 "Search in Rotated Sorted Array" - Комбинация идей двух предыдущих задач.
 
@@ -94,8 +101,20 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 Задачи по возрастающей сложности:
 
 "Partition Labels" - Отличная задача на технику двух указателей.
+[text](https://leetcode.com/problems/partition-labels/)
 
 "Container With Most Water" - Классика двух указателей.
+[text](https://leetcode.com/problems/container-with-most-water/)
+
+🆕 "Max Consecutive Ones III" - This is the canonical problem for the "Max Ones After Deletion" task. The note's problem is a special case where k = 1 (you can delete one element). Mastering this pattern is key.
+[text](https://leetcode.com/problems/max-consecutive-ones-iii/)
+
+🆕 "Minimum Window Substring" OR "Find All Anagrams in a String" - These are the perfect practice for the "Anagram Substring" problem. They use a sliding window with a frequency map to track anagrams.
+[text](https://leetcode.com/problems/minimum-window-substring/)
+[text](https://leetcode.com/problems/find-all-anagrams-in-a-string/)
+
+🆕 "Subarray Sum Equals K" - This is the essential problem for the "Subarray with Exact Sum X" task. It teaches the optimal prefix sum + hash map solution. The note's problem is a version where you need the indices.
+[text](https://leetcode.com/problems/subarray-sum-equals-k/)
 
 "Longest Repeating Character Replacement" - Скользящее окно с условием на замену символов.
 
@@ -116,6 +135,9 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 
 "Balanced Binary Tree" - Классика, проверка свойств дерева через рекурсию.
 [text](https://leetcode.com/problems/balanced-binary-tree/)
+
+🆕 "Convert Sorted Array to Binary Search Tree" - Directly from the note. Tests understanding of BST properties and recursion.
+[text](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/)
 
 "Path Sum II" - Классический DFS с backtracking.
 [text](https://leetcode.com/problems/path-sum-ii/)
@@ -142,6 +164,9 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 "Merge Intervals" - Классическая задача на работу с интервалами, требует сортировки.
 [text](https://leetcode.com/problems/merge-intervals/)
 
+🆕 "Summary Ranges" - Directly from the note. A simpler but very common problem that uses the same "processing sorted sequences" skill.
+[text](https://leetcode.com/problems/summary-ranges/)
+
 🎯 10. Heap (Куча) / Priority Queue (Очередь с приоритетом)
 Теория к изучению: Структура данных "куча" (min-heap, max-heap), ее свойства и сложность операций.
 
@@ -151,7 +176,15 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 
 "Top K Frequent Words" - Усложнение предыдущей задачи с использованием кастомного компаратора.
 
-📈 11. Greedy (Жадные алгоритмы) - Задачи на акции
+
+11. Additional Yandex-Specific Practice
+These are other patterns from the note that don't fit neatly into the above categories but are crucial.
+
+🆕 String Processing: The "Remove Smileys" problem is about writing a clean, stateful parser. Practice with problems like "String to Integer (atoi)" to get better at this style.
+
+🆕 Tree Preprocessing: The "Sum at Distance" problem requires precomputing answers for all depths (e.g., using BFS to store sums by level) to answer queries in O(1). This is a common interview pattern.
+
+📈 12. Greedy (Жадные алгоритмы) - Задачи на акции
 Теория к изучению: Принцип жадных алгоритмов: локально оптимальный выбор на каждом шагу ведет к глобально оптимальному решению. Не всегда применим, но очень эффективен, когда применим.
 
 Задачи по возрастающей сложности (рекомендуется решать последовательно, так как они строятся друг на друге):
@@ -166,7 +199,7 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 
 Suggestions to Add:
 Dynamic Programming Section: This is crucial for Yandex interviews
-🧮 12. Dynamic Programming (DP)
+🧮 13. Dynamic Programming (DP)
 
 - "Climbing Stairs" (basic DP)
 - "House Robber" (1D DP)
