@@ -14,8 +14,8 @@ function strjoin(splitter, ...args) {
 function strjoin2(splitter) {
     var result = "";
 
-    for (var i=1; i < arguments.length; i++) {   // slice не прокатит. Arguments - это псевдомассив.
-        if (i === arguments.length -1) {
+    for (var i = 1; i < arguments.length; i++) {   // slice не прокатит. Arguments - это псевдомассив.
+        if (i === arguments.length - 1) {
             result += arguments[i]
         } else {
             result += arguments[i] + arguments[0]
@@ -35,11 +35,11 @@ function strjoin2(splitter) {
     Если критичные данные не ответили, функция должна вернуть ошибку  */
 // return Promise with {token, userId, order, promo} data
 
-function getAuth() {} // return Promise (critical) with token
+function getAuth() { } // return Promise (critical) with token
 
-function getUser(token) {} // [return Promise with userId]
-function getOrder(token, userId) {} // [return Promise]
-function getPromo(token) {} // [return Promise]
+function getUser(token) { } // [return Promise with userId]
+function getOrder(token, userId) { } // [return Promise]
+function getPromo(token) { } // [return Promise]
 
 function getData() {
 
@@ -115,7 +115,7 @@ AAAABBBCCXYZDDDDEEEFFFAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBB
 Если символ встречается 1 раз, он остается без изменений;
 Если символ повторяется более 1 раза, к нему добавляется количество повторений.   */
 
-    function RLE(str) {
+function RLE(str) {
     let result = "";
     let counter = 1;
     let currentLetter = str[0];

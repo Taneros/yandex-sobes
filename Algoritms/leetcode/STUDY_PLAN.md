@@ -77,6 +77,11 @@ This sequence will give you a strong, well-rounded foundation in stack-based alg
 🔎 5. Binary Search (Бинарный поиск)
 Теория к изучению: Принцип "разделяй и властвуй". Условия применимости: массив должен быть отсортирован. Важность корректного определения границ.
 
+from yandex most seem problems on interviews
+
+Link: https://leetcode.com/problems/find-k-closest-elements/
+Main Topic: Binary Search / Two Pointers (Sliding Window)
+
 Задачи по возрастающей сложности:
 
 "Binary Search" - Каноническая реализация, которую нужно знать наизусть.
